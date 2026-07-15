@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Carrom King - Game</title>
+  <link rel="stylesheet" href="carrom.css">
+</head>
+<body>
+  <div class="game-wrapper">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <button id="backBtn" class="icon-btn">←</button>
+      <div class="score-board">
+        <div class="player-score">
+          <span class="label">YOU</span>
+          <span class="score" id="playerScore">0</span>
+        </div>
+        <div class="turn-indicator" id="turnIndicator">Your Turn</div>
+        <div class="player-score">
+          <span class="label">AI</span>
+          <span class="score" id="aiScore">0</span>
+        </div>
+      </div>
+      <button id="settingsBtn" class="icon-btn">⚙️</button>
+    </div>
+
+    <!-- Game Board -->
+    <div class="board-container">
+      <canvas id="carromBoard" width="400" height="400"></canvas>
+    </div>
+
+    <!-- Bottom Controls -->
+    <div class="controls">
+      <button id="resetBtn" class="reset-btn">Reset Game</button>
+      <div class="power-display">
+        <span>Power</span>
+        <div class="power-bar">
+          <div class="power-fill" id="powerFill"></div>
+        </div>
+        <span id="powerValue">0</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="carrom.js"></script>
+</body>
+</html>

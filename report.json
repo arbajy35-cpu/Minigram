@@ -1,0 +1,695 @@
+{
+  "scan_time": "2026-07-08 22:32:16",
+  "duration_sec": 5.38,
+  "project_root": "/storage/emulated/0/MINIGRAM1",
+  "total_files": 2368,
+  "total_dirs": 79,
+  "total_size_mb": 22.49,
+  "total_lines": 293507,
+  "file_types": {
+    ".svg": 2040,
+    ".js": 134,
+    ".css": 71,
+    ".html": 36,
+    ".scss": 19,
+    ".less": 18,
+    ".json": 14,
+    ".md": 8,
+    ".ts": 6,
+    ".yml": 5
+  },
+  "largest_files": [
+    [
+      "fontawesome/metadata/icon-families.json",
+      4.56
+    ],
+    [
+      "fontawesome/metadata/icons.json",
+      4.14
+    ],
+    [
+      "fontawesome/js/all.js",
+      1.51
+    ],
+    [
+      "fontawesome/js/all.min.js",
+      1.42
+    ],
+    [
+      "fontawesome/sprites/solid.svg",
+      0.82
+    ]
+  ],
+  "large_files": [
+    [
+      "fontawesome/metadata/icon-families.json",
+      4.56
+    ],
+    [
+      "fontawesome/metadata/icons.json",
+      4.14
+    ]
+  ],
+  "empty_files": [
+    "style.css",
+    "Games/deno/deno.html",
+    "Games/deno/deno.js",
+    "Games/deno/deno.css",
+    "reels/physics.js",
+    "profile/profile.css",
+    "main_js/minigramPost.js"
+  ],
+  "duplicates": {
+    "reels.bundle.js": [
+      "reels.bundle.js",
+      "reels/reels.bundle.js"
+    ],
+    "package.json": [
+      "package.json",
+      "reels/package.json",
+      "main_js/bundles/package.json",
+      "main_js/bundles/node_modules/readdirp/package.json",
+      "main_js/bundles/node_modules/chokidar/package.json",
+      "node_modules/readdirp/package.json",
+      "node_modules/chokidar/package.json"
+    ],
+    "package-lock.json": [
+      "package-lock.json",
+      "main_js/bundles/package-lock.json"
+    ],
+    "core.js": [
+      "Games/void/void_js/core.js",
+      "main_js/core.js"
+    ],
+    "ui.js": [
+      "Games/void/void_js/ui.js",
+      "main_js/ui.js"
+    ],
+    "boot.js": [
+      "Games/void/void_js/boot.js",
+      "main_js/boot.js"
+    ],
+    "home.js": [
+      "home/home.js",
+      "main_js/pageloader/home.js"
+    ],
+    "base.css": [
+      "global_css/base.css",
+      "profile/profile_css/base.css"
+    ],
+    "layout.css": [
+      "global_css/layout.css",
+      "r-css/layout.css"
+    ],
+    "animations.css": [
+      "global_css/animations.css",
+      "profile/profile_css/animations.css"
+    ]
+  },
+  "folder_tree": [
+    {
+      "Games": [
+        {
+          "Hill_climb_racing": [
+            "hill_climb_racing.css",
+            "hill_climb_racing.html",
+            "hill_climb_racing.js"
+          ]
+        },
+        {
+          "Ludo": [
+            "ludo.css",
+            "ludo.html",
+            "ludo.js"
+          ]
+        },
+        {
+          "carrom": [
+            "carrom_home.css",
+            "carrom_home.html",
+            "carrom_home.js",
+            {
+              "carrom_mode": "..."
+            }
+          ]
+        },
+        {
+          "deno": [
+            "deno.css",
+            "deno.html",
+            "deno.js"
+          ]
+        },
+        {
+          "flappy": [
+            "flappy.css",
+            "flappy.html",
+            "flappy.js"
+          ]
+        },
+        {
+          "snake_io": [
+            "snake.css",
+            "snake.html",
+            "snake.js"
+          ]
+        },
+        {
+          "void": [
+            "projecter.js",
+            "void.css",
+            "void.html",
+            "void.js",
+            {
+              "void_js": "..."
+            }
+          ]
+        }
+      ]
+    },
+    "auth.js",
+    {
+      "bugs": [
+        "tue_jun_09_2026_critical_security_audit_findings_for_minigram_2.zip"
+      ]
+    },
+    {
+      "build": [
+        "build.js",
+        "watch.js"
+      ]
+    },
+    {
+      "chat": [
+        "chat.css",
+        "chat.html",
+        "chat.js",
+        {
+          "chat_view": [
+            {
+              "call": "..."
+            },
+            "chat-v.css",
+            "chat-v.html",
+            "chat-v.js"
+          ]
+        }
+      ]
+    },
+    {
+      "comments": [
+        "comment.css",
+        "comment.js"
+      ]
+    },
+    "doctor.html",
+    {
+      "fontawesome": [
+        "LICENSE.txt",
+        {
+          "css": [
+            "all.css",
+            "all.min.css",
+            "brands.css",
+            "brands.min.css",
+            "fontawesome.css",
+            "fontawesome.min.css",
+            "regular.css",
+            "regular.min.css",
+            "solid.css",
+            "solid.min.css",
+            "svg-with-js.css",
+            "svg-with-js.min.css",
+            "v4-font-face.css",
+            "v4-font-face.min.css",
+            "v4-shims.css",
+            "v4-shims.min.css",
+            "v5-font-face.css",
+            "v5-font-face.min.css"
+          ]
+        },
+        {
+          "js": [
+            "all.js",
+            "all.min.js",
+            "brands.js",
+            "brands.min.js",
+            "conflict-detection.js",
+            "conflict-detection.min.js",
+            "fontawesome.js",
+            "fontawesome.min.js",
+            "regular.js",
+            "regular.min.js",
+            "solid.js",
+            "solid.min.js",
+            "v4-shims.js",
+            "v4-shims.min.js"
+          ]
+        },
+        {
+          "less": [
+            "_animated.less",
+            "_bordered-pulled.less",
+            "_core.less",
+            "_fixed-width.less",
+            "_icons.less",
+            "_list.less",
+            "_mixins.less",
+            "_rotated-flipped.less",
+            "_screen-reader.less",
+            "_shims.less",
+            "_sizing.less",
+            "_stacked.less",
+            "_variables.less",
+            "brands.less",
+            "fontawesome.less",
+            "regular.less",
+            "solid.less",
+            "v4-shims.less"
+          ]
+        },
+        {
+          "metadata": [
+            "categories.yml",
+            "icon-families.json",
+            "icon-families.yml",
+            "icons.json",
+            "icons.yml",
+            "shims.json",
+            "shims.yml",
+            "sponsors.yml"
+          ]
+        },
+        {
+          "scss": [
+            "_animated.scss",
+            "_bordered-pulled.scss",
+            "_core.scss",
+            "_fixed-width.scss",
+            "_functions.scss",
+            "_icons.scss",
+            "_list.scss",
+            "_mixins.scss",
+            "_rotated-flipped.scss",
+            "_screen-reader.scss",
+            "_shims.scss",
+            "_sizing.scss",
+            "_stacked.scss",
+            "_variables.scss",
+            "brands.scss",
+            "fontawesome.scss",
+            "regular.scss",
+            "solid.scss",
+            "v4-shims.scss"
+          ]
+        },
+        {
+          "sprites": [
+            "brands.svg",
+            "regular.svg",
+            "solid.svg"
+          ]
+        },
+        {
+          "svgs": [
+            {
+              "brands": "..."
+            },
+            {
+              "regular": "..."
+            },
+            {
+              "solid": "..."
+            }
+          ]
+        },
+        {
+          "webfonts": [
+            "fa-brands-400.ttf",
+            "fa-brands-400.woff2",
+            "fa-regular-400.ttf",
+            "fa-regular-400.woff2",
+            "fa-solid-900.ttf",
+            "fa-solid-900.woff2",
+            "fa-v4compatibility.ttf",
+            "fa-v4compatibility.woff2"
+          ]
+        }
+      ]
+    },
+    {
+      "future_system_structure": [
+        "MINIGRAM_0.1b_image_comprees_system.md"
+      ]
+    },
+    {
+      "global": [
+        "icons.js"
+      ]
+    },
+    {
+      "global_css": [
+        "animations.css",
+        "base.css",
+        "comment.html",
+        "components.css",
+        "layout.css",
+        "like.html",
+        "share.html",
+        "svg.html",
+        "variables.css"
+      ]
+    },
+    {
+      "home": [
+        "home.css",
+        "home.html",
+        "home.js"
+      ]
+    },
+    "index.html",
+    "loader.html",
+    {
+      "login": [
+        "login.css",
+        "login.html",
+        "login.js"
+      ]
+    },
+    {
+      "main_js": [
+        "boot.js",
+        {
+          "bundles": [
+            "adaptive.bundle.js",
+            "core.bundle.js",
+            "feed.bundle.js",
+            {
+              "node_modules": "..."
+            },
+            "package-lock.json",
+            "package.json",
+            "ui.bundle.js"
+          ]
+        },
+        "comments.js",
+        "config_Loader.js",
+        "core.js",
+        "feedRenderer.js",
+        "feedService.js",
+        "function.js",
+        "interactions.js",
+        "minigramPost.js",
+        "pageLoader.js",
+        "pageLoaderCore.html",
+        {
+          "pageLoader_function": [
+            "cacheManager.js",
+            "htmlFetcher.js",
+            "layoutManager.js",
+            "moduleCssLoader.js",
+            "moduleJsLoader.js",
+            "pageLifecycle.js",
+            "pathUtils.js",
+            "safeRun.js",
+            "scrollManager.js",
+            "state.js"
+          ]
+        },
+        {
+          "pageloader": [
+            "config.js",
+            "cpu.js",
+            "cssLoader.js",
+            "fps.js",
+            "home.js",
+            "jsLoader.js",
+            "loader.js",
+            "navigation.js",
+            "realtime.js",
+            "virtualGrid.js"
+          ]
+        },
+        "realtime.js",
+        "ui.js",
+        "utils.js"
+      ]
+    },
+    "minigram.py",
+    {
+      "node_modules": [
+        {
+          "chokidar": [
+            "LICENSE",
+            "README.md",
+            "handler.d.ts",
+            "handler.js",
+            "index.d.ts",
+            "index.js",
+            "package.json"
+          ]
+        },
+        {
+          "readdirp": [
+            "LICENSE",
+            "README.md",
+            "index.d.ts",
+            "index.js",
+            "package.json"
+          ]
+        }
+      ]
+    },
+    {
+      "notifications": [
+        "notification.css",
+        "notification.html",
+        "notification.js"
+      ]
+    },
+    "package-lock.json",
+    "package.json",
+    {
+      "page_config": [
+        "0001.js",
+        "0002.js",
+        "0003.js",
+        "0004.js",
+        "0005.js",
+        "0006.js",
+        "0007.js",
+        "0008.js",
+        "0009.js",
+        {
+          "adaptive_system": [
+            "adaptive_loader_0001.js",
+            {
+              "core": "..."
+            }
+          ]
+        },
+        "manifest.json",
+        "pageRegistry.js",
+        {
+          "plugins": [
+            {
+              "post": "..."
+            }
+          ]
+        },
+        {
+          "scroll": [
+            "scroll_0001.js"
+          ]
+        }
+      ]
+    },
+    "posts.json",
+    {
+      "profile": [
+        "profile.css",
+        "profile.html",
+        "profile.js",
+        {
+          "profile_css": [
+            "actions.css",
+            "animations.css",
+            "appbar.css",
+            "base.css",
+            "posts.css",
+            "profile-header.css",
+            "profile-layout.css",
+            "tabs.css"
+          ]
+        }
+      ]
+    },
+    {
+      "r-css": [
+        "actions.css",
+        "fixes.css",
+        "layout.css",
+        "overlay.css",
+        "reel.css",
+        "theme.css",
+        "user.css",
+        "variables.css",
+        "video.css"
+      ]
+    },
+    {
+      "reel": [
+        "reels.css",
+        "reels.html",
+        "reels.js"
+      ]
+    },
+    {
+      "reels": [
+        "appMode.js",
+        "append.js",
+        "build.js",
+        "create.js",
+        "dummy.js",
+        "fetch.js",
+        "like.js",
+        "main.js",
+        "package.json",
+        "physics.js",
+        "position.js",
+        "progress.js",
+        "reels.bundle.js",
+        "state.js",
+        "swipe.js",
+        "utils.js",
+        "video.js"
+      ]
+    },
+    "reels.bundle.js",
+    {
+      "search": [
+        "search.css",
+        "search.html",
+        "search.js"
+      ]
+    },
+    {
+      "settings": [
+        {
+          "accounts": [
+            "accounts.css",
+            "accounts.html",
+            "accounts.js"
+          ]
+        },
+        {
+          "activity": [
+            "activity.css",
+            "activity.html",
+            "activity.js"
+          ]
+        },
+        {
+          "archive": [
+            "archive.css",
+            "archive.html",
+            "archive.js"
+          ]
+        },
+        {
+          "save": [
+            "saved.css",
+            "saved.html",
+            "saved.js",
+            "saved_view.css",
+            "saved_view.html",
+            "saved_view.js"
+          ]
+        },
+        "settings.css",
+        "settings.html",
+        "settings.js"
+      ]
+    },
+    {
+      "share": [
+        "share.css",
+        "share.js"
+      ]
+    },
+    {
+      "sighup": [
+        "signup.css",
+        "signup.html",
+        "signup.js"
+      ]
+    },
+    {
+      "stories": [
+        "stories.css",
+        "stories.html",
+        "stories.js",
+        {
+          "view": [
+            "story_view.css",
+            "story_view.html",
+            "story_view.js"
+          ]
+        }
+      ]
+    },
+    "style.css",
+    "supabase.js",
+    {
+      "system.md": [
+        {
+          "MJ": [
+            {
+              "BOOT_SYSTEM": "..."
+            },
+            {
+              "CONFIG_LOADER_SYSTEM": "..."
+            },
+            {
+              "CORE_SYSTEM": "..."
+            },
+            {
+              "FEED_SYSTEM": "..."
+            },
+            {
+              "INTERACTION_SYSTEM": "..."
+            },
+            {
+              "PAGE_SYSTEM": "..."
+            },
+            {
+              "RUNTIME BUNDLES SYSTEM": "..."
+            },
+            {
+              "UI_SYSTEM": "..."
+            },
+            {
+              "UTILS SYSTEM": "..."
+            }
+          ]
+        },
+        {
+          "page_config.docs": [
+            "minigram_page_config_docs.md"
+          ]
+        }
+      ]
+    },
+    "test.html",
+    "viewer.css"
+  ],
+  "suggestions": [
+    "High file count (2368). Consider.gitignore or cleanup.",
+    "Project size >50MB. Check for unused assets.",
+    "2 files >2MB. Compress images/videos.",
+    "185 duplicate filenames found. May cause conflicts.",
+    "7 empty files. Remove or implement.",
+    "Many JS/CSS files. Consider bundling/minifying for production."
+  ],
+  "score": 45
+}

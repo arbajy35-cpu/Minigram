@@ -1,0 +1,386 @@
+<!DOCTYPE html> 
+<html lang="hi">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>MINIGRAM</title>
+
+<!-- ================= ICONS ================= -->
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="fontawesome/css/fontawesome.min.css">
+<link rel="stylesheet" href="fontawesome/css/solid.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600&family=Open+Sans:wght@400;500&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<!-- ================= CSS (🔥 ORDER FIXED) ================= -->
+
+<link rel="stylesheet" href="global_css/variables.css">
+<link rel="stylesheet" href="global_css/base.css">
+<link rel="stylesheet" href="global_css/layout.css">
+<link rel="stylesheet" href="global_css/components.css">
+<link rel="stylesheet" href="global_css/animations.css">
+
+</head>
+
+<body>
+
+<!-- ================= LOADER ================= -->
+
+<div id="loader">
+
+  <div class="simpleSpinner"></div>
+
+</div>
+
+<!-- ================= APP BAR ================= -->
+
+<header class="appbar hidden" id="appbar">
+  <div class="title">MINIGRAM</div>
+
+  <div class="appbarIcons">
+    <span class="material-symbols-outlined" onclick="loadPage('home')">refresh</span>
+    <span class="material-symbols-outlined" onclick="createPost()">add_box</span>
+    <span class="material-symbols-outlined" onclick="openNotifications()">favorite</span>
+    <span class="material-symbols-outlined" onclick="openChat()">chat</span>
+  </div>
+</header>
+
+<!-- ================= MAIN ================= -->
+
+<main id="mainContent"></main>
+
+<!-- ================= TOAST ================= -->
+
+<div class="toast" id="toast"></div>
+
+<!-- ================= NAV ================= -->
+
+<nav class="bottomNav hidden" id="bottomNav">
+
+  <div class="navIcon active" onclick="loadPage('home')">
+    <span class="material-symbols-outlined">home</span>
+  </div>
+
+  <div class="navIcon" onclick="loadPage('search')">
+    <span class="material-symbols-outlined">search</span>
+  </div>
+
+  <div class="navIcon" onclick="createPost()">
+    <span class="material-symbols-outlined addBtn">add_circle</span>
+  </div>
+
+  <div class="navIcon" onclick="loadPage('profile')">
+    <span class="material-symbols-outlined">person</span>
+  </div>
+
+  <div class="navIcon" onclick="loadPage('reels')">
+    <span class="material-symbols-outlined">slideshow</span>
+  </div>
+
+</nav>
+
+<!-- ================= DEBUG (OPTIONAL) ================= -->
+
+<script src="eruda.min.js"></script>
+
+<!-- ================= BOOT ================= -->
+<script src="main_js/boot.js"></script>
+
+<!-- ================= DOCTOR v4.0 AUTO DOWNLOAD ================= -->
+<script>
+(function() {
+    if (!location.search.includes('doctor=true')) return;
+
+    const Doctor = {
+        results: [],
+        logs: [],
+        startTime: performance.now(),
+        ready: false,
+
+        log(msg) {
+            this.logs.push(msg);
+            console.log('%c[DOCTOR] ' + msg, 'color: #00ff00; background: #1e1e1e;');
+        },
+
+        async init() {
+            console.clear();
+            this.log(' MINIGRAM DOCTOR v4.0 - AUTO DOWNLOAD MODE');
+            this.log('Report will auto-download in 8 seconds...');
+            this.log('='.repeat(50));
+
+            this.hookFunctions();
+            this.hookDOM();
+            this.hookNetwork();
+            this.waitForAppReady();
+        },
+
+        waitForAppReady() {
+            let checkCount = 0;
+            const checkInterval = setInterval(() => {
+                checkCount++;
+                const loader = document.getElementById('loader');
+                const mainContent = document.getElementById('mainContent');
+                const appbar = document.getElementById('appbar');
+
+                if ((loader && loader.style.display === 'none') ||
+                    (mainContent && mainContent.children.length > 0) ||
+                    (appbar &&!appbar.classList.contains('hidden')) ||
+                    checkCount > 20) {
+
+                    clearInterval(checkInterval);
+                    this.log(' App ready! Generating report in 4s...');
+                    setTimeout(() => this.generateReport(), 4000);
+                }
+            }, 500);
+
+            setTimeout(() => {
+                clearInterval(checkInterval);
+                if (!this.ready) this.generateReport();
+            }, 20000);
+        },
+
+        hookFunctions() {
+            const self = this;
+            const originalFetch = window.fetch;
+
+            ['loadPage', 'createPost', 'openNotifications', 'openChat'].forEach(fnName => {
+                if (window[fnName]) {
+                    const original = window[fnName];
+                    window[fnName] = function(...args) {
+                        const start = performance.now();
+                        const result = original.apply(this, args);
+                        const time = performance.now() - start;
+                        self.results.push({ file: fnName + '()', duration: time, type: 'function' });
+                        return result;
+                    };
+                }
+            });
+
+            window.fetch = function(...args) {
+                const start = performance.now();
+                const url = args[0];
+                return originalFetch.apply(this, args).then(res => {
+                    const time = performance.now() - start;
+                    self.results.push({ file: url, duration: time, type: 'network' });
+                    return res;
+                });
+            };
+        },
+
+        hookDOM() {
+            let domOps = 0;
+            const originalCreate = document.createElement;
+            const originalAppend = Element.prototype.appendChild;
+            const originalInnerHTML = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+
+            document.createElement = function(...args) {
+                domOps++;
+                return originalCreate.apply(this, args);
+            };
+
+            Element.prototype.appendChild = function(...args) {
+                domOps++;
+                return originalAppend.apply(this, args);
+            };
+
+            if (originalInnerHTML && originalInnerHTML.set) {
+                Object.defineProperty(Element.prototype, 'innerHTML', {
+                    set: function(val) {
+                        domOps++;
+                        originalInnerHTML.set.call(this, val);
+                    },
+                    get: originalInnerHTML.get
+                });
+            }
+
+            this.domOps = () => domOps;
+        },
+
+        hookNetwork() {
+            const observer = new PerformanceObserver((list) => {
+                for (const entry of list.getEntries()) {
+                    if (entry.entryType === 'resource') {
+                        this.results.push({
+                            file: entry.name,
+                            duration: entry.duration,
+                            size: entry.transferSize,
+                            type: 'resource'
+                        });
+                    }
+                }
+            });
+            observer.observe({ entryTypes: ['resource', 'navigation'] });
+        },
+
+        downloadFile(content, filename) {
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            this.log(' File downloaded: ' + filename);
+        },
+
+        generateReport() {
+            if (this.ready) return;
+            this.ready = true;
+
+            const nav = performance.getEntriesByType('navigation')[0];
+            const allResources = performance.getEntriesByType('resource');
+            const timestamp = new Date().toLocaleString('hi-IN');
+
+            this.log('\n Generating final report...');
+
+            let report = [];
+            report.push(' MINIGRAM PROJECT DOCTOR v4.0');
+            report.push('='.repeat(60));
+            report.push(`Generated: ${timestamp}`);
+            report.push(`URL: ${location.href}`);
+            report.push('='.repeat(60));
+            report.push('');
+
+            // Performance metrics
+            report.push(' PERFORMANCE METRICS');
+            report.push('-'.repeat(60));
+            if (nav) {
+                report.push(`Total Page Load: ${nav.loadEventEnd.toFixed(0)}ms`);
+                report.push(`DOM Content Loaded: ${nav.domContentLoadedEventEnd.toFixed(0)}ms`);
+                report.push(`DOM Interactive: ${nav.domInteractive.toFixed(0)}ms`);
+                const fp = performance.getEntriesByName('first-paint')[0];
+                if (fp) report.push(`First Paint: ${fp.startTime.toFixed(0)}ms`);
+                const fcp = performance.getEntriesByName('first-contentful-paint')[0];
+                if (fcp) report.push(`First Contentful Paint: ${fcp.startTime.toFixed(0)}ms`);
+            }
+            report.push(`Total DOM Operations: ${this.domOps()}`);
+            report.push(`Total Resources: ${allResources.length}`);
+            report.push('');
+
+            // Resource status
+            report.push(' RESOURCE LOAD STATUS');
+            report.push('-'.repeat(60));
+
+            const jsFiles = allResources.filter(r => r.name.includes('.js'));
+            const cssFiles = allResources.filter(r => r.name.includes('.css'));
+
+            report.push('\nJAVASCRIPT FILES:');
+            if (jsFiles.length === 0) {
+                report.push(' No JS files detected! Check if boot.js loaded');
+            } else {
+                jsFiles.forEach(f => {
+                    const name = f.name.split('/').pop().split('?')[0];
+                    const status = f.transferSize > 0? ' LOADED' : ' CACHED';
+                    report.push(`${status.padEnd(12)} ${name.padEnd(35)} ${f.duration.toFixed(0)}ms | ${(f.transferSize/1024).toFixed(1)}KB`);
+                });
+            }
+
+            report.push('\nCSS FILES:');
+            cssFiles.forEach(f => {
+                const name = f.name.split('/').pop().split('?')[0];
+                const status = f.transferSize > 0? ' LOADED' : ' CACHED';
+                report.push(`${status.padEnd(12)} ${name.padEnd(35)} ${f.duration.toFixed(0)}ms | ${(f.transferSize/1024).toFixed(1)}KB`);
+            });
+
+            // Slow files
+            const slowFiles = [...jsFiles,...cssFiles].sort((a, b) => b.duration - a.duration).slice(0, 10);
+            if (slowFiles.length) {
+                report.push('');
+                report.push(' TOP 10 SLOW FILES');
+                report.push('-'.repeat(60));
+                slowFiles.forEach((f, i) => {
+                    const name = f.name.split('/').pop().split('?')[0];
+                    report.push(`${(i+1).toString().padEnd(3)} ${name.padEnd(35)} ${f.duration.toFixed(0)}ms | ${(f.transferSize/1024).toFixed(1)}KB`);
+                });
+
+                report.push('');
+                report.push(' BOTTLENECK');
+                report.push('-'.repeat(60));
+                report.push(`File: ${slowFiles[0].name.split('/').pop()}`);
+                report.push(`Load Time: ${slowFiles[0].duration.toFixed(0)}ms`);
+                report.push(`Size: ${(slowFiles[0].transferSize/1024).toFixed(1)}KB`);
+                report.push(`URL: ${slowFiles[0].name}`);
+            }
+
+            // Slow functions
+            const slowFuncs = this.results.filter(r => r.type === 'function')
+               .sort((a, b) => b.duration - a.duration).slice(0, 10);
+
+            if (slowFuncs.length) {
+                report.push('');
+                report.push(' SLOW FUNCTIONS');
+                report.push('-'.repeat(60));
+                slowFuncs.forEach(f => {
+                    report.push(`${f.file.padEnd(40)} ${f.duration.toFixed(2)}ms`);
+                });
+            }
+
+            // Suggestions
+            report.push('');
+            report.push(' OPTIMIZATION SUGGESTIONS');
+            report.push('-'.repeat(60));
+
+            const domOps = this.domOps();
+            if (domOps > 200) {
+                report.push(` High DOM operations: ${domOps}`);
+                report.push(`  Use DocumentFragment or batch DOM updates`);
+                report.push(`  Estimated performance gain: 30-45%`);
+                report.push('');
+            }
+
+            if (slowFiles[0] && slowFiles[0].transferSize > 100 * 1024) {
+                const name = slowFiles[0].name.split('/').pop();
+                const size = (slowFiles[0].transferSize/1024).toFixed(0);
+                report.push(` Large file detected: ${name} (${size}KB)`);
+                report.push(`  Split code, use lazy loading, enable minification`);
+                report.push(`  Estimated performance gain: 20-35%`);
+                report.push('');
+            }
+
+            if (nav && nav.loadEventEnd > 3000) {
+                report.push(` Total load time > 3s: ${nav.loadEventEnd.toFixed(0)}ms`);
+                report.push(`  Defer non-critical JS, optimize images, use CDN`);
+                report.push(`  Estimated performance gain: 40-60%`);
+                report.push('');
+            }
+
+            const failedFiles = [...jsFiles,...cssFiles].filter(f => f.transferSize === 0 && f.duration === 0);
+            if (failedFiles.length) {
+                report.push(` ${failedFiles.length} files failed to load or blocked:`);
+                failedFiles.forEach(f => report.push(` - ${f.name.split('/').pop()}`));
+                report.push('');
+            }
+
+            report.push('='.repeat(60));
+            report.push('END OF REPORT');
+            report.push('Tip: Open DevTools > Performance > Record for flame graph');
+            report.push('='.repeat(60));
+
+            const finalReport = report.join('\n');
+
+            // Download file
+            const filename = `MINIGRAM-REPORT-${Date.now()}.txt`;
+            this.downloadFile(finalReport, filename);
+
+            // Console me bhi print kar
+            console.log('\n' + finalReport);
+
+            this.log(' Report saved to Downloads folder');
+            this.log(' Also saved to localStorage.DOCTOR_REPORT');
+            localStorage.setItem('DOCTOR_REPORT', finalReport);
+        }
+    };
+
+    Doctor.init();
+})();
+</script>
+
+</body>
+</html> 

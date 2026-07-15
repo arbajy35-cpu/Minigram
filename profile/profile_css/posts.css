@@ -1,0 +1,245 @@
+/* ========================================= */
+/*  MINIGRAM ULTRA PREMIUM POSTS GRID */
+/* ========================================= */
+
+.posts{
+  width:100%;
+  max-width:420px;
+
+  margin:0 auto;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+
+  gap:8px;
+
+  padding:8px 8px 140px;
+
+  box-sizing:border-box;
+
+  position:relative;
+}
+
+/* ========================================= */
+/*  POST CARD */
+/* ========================================= */
+
+.post{
+  position:relative;
+
+  aspect-ratio:1/1;
+
+  overflow:hidden;
+
+  border-radius:18px;
+
+  background:#111;
+
+  cursor:pointer;
+
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+
+  border:1px solid rgba(255,255,255,.05);
+
+  box-shadow:
+    0 6px 18px rgba(0,0,0,.35),
+    0 0 0 1px rgba(255,255,255,.03);
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
+}
+
+/* ========================================= */
+/*  FLOAT */
+/* ========================================= */
+
+.post:hover{
+  transform:translateY(-3px);
+
+  border-color:
+    rgba(0,255,180,.15);
+
+  box-shadow:
+    0 10px 24px rgba(0,0,0,.45),
+    0 0 18px rgba(0,255,180,.08);
+}
+
+/* ========================================= */
+/*  TOUCH */
+/* ========================================= */
+
+.post:active{
+  transform:scale(.96);
+}
+
+/* ========================================= */
+/*  IMAGE */
+/* ========================================= */
+
+.post img{
+  width:100%;
+  height:100%;
+
+  display:block;
+
+  object-fit:cover;
+
+  transition:
+    transform .35s ease,
+    filter .35s ease;
+}
+
+.post:hover img{
+  transform:scale(1.04);
+}
+
+.post:active img{
+  transform:scale(1.08);
+}
+
+/* ========================================= */
+/*  TOP SHINE */
+/* ========================================= */
+
+.post::before{
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:0;
+  right:0;
+
+  height:40%;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255,255,255,.10),
+      transparent
+    );
+
+  pointer-events:none;
+
+  z-index:2;
+}
+
+/* ========================================= */
+/*  ACTIVE TAB GLOW MATCH */
+/* ========================================= */
+
+.post::after{
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  border-radius:18px;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.02);
+
+  pointer-events:none;
+}
+
+/* ========================================= */
+/*  EMPTY STATE */
+/* ========================================= */
+
+.no-posts{
+  grid-column:1/-1;
+
+  text-align:center;
+
+  color:#777;
+
+  padding:50px 0;
+
+  font-size:14px;
+}
+
+/* ========================================= */
+/*  SKELETON */
+/* ========================================= */
+
+.profileSkeleton{
+  width:100%;
+
+  aspect-ratio:1/1;
+
+  border-radius:18px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #141414,
+      #202020,
+      #141414
+    );
+
+  background-size:250% 100%;
+
+  animation:skeleton 1.2s linear infinite;
+}
+
+@keyframes skeleton{
+
+  0%{
+    background-position:200% 0;
+  }
+
+  100%{
+    background-position:-200% 0;
+  }
+
+}
+
+/* ========================================= */
+/*  PREMIUM AMBIENT GLOW */
+/* ========================================= */
+
+.posts::after{
+  content:"";
+
+  position:fixed;
+
+  left:50%;
+  bottom:120px;
+
+  transform:translateX(-50%);
+
+  width:320px;
+  height:140px;
+
+  background:
+    radial-gradient(
+      rgba(0,255,180,.06),
+      transparent 70%
+    );
+
+  pointer-events:none;
+
+  z-index:-1;
+}
+
+/* ========================================= */
+/*  MOBILE */
+/* ========================================= */
+
+@media(max-width:420px){
+
+  .posts{
+    gap:6px;
+    padding:6px 6px 130px;
+  }
+
+  .post{
+    border-radius:16px;
+  }
+
+}

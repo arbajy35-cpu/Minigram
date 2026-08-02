@@ -402,12 +402,7 @@ await Promise.all([
   loadScript("main_js/pageLoader_function/layoutManager.js"),
   loadScript("main_js/pageLoader_function/pageLifecycle.js"),
   loadScript("main_js/pageLoader_function/scrollManager.js"),
-  loadScript("main_js/pageLoader_function/moduleCssLoader.js"),
-  loadScript("main_js/pageLoader_function/moduleJsLoader.js"),
 ]);
-
-// ⚠️ SABSE LAST - YE DEPENDS ON UPAR WALE SAB
-await loadScript("main_js/pageLoader.js");
 
 console.log("🎉 PAGELOADER CORE READY");
 
@@ -423,6 +418,8 @@ await Promise.all([
   loadScript("global/icons.js")
 ]);
 
+  await loadScript("main_js/pageLoader.js");
+  
     //////////////////////////////////////////////////
     // 🚀 OPTIONAL SYSTEMS
     //////////////////////////////////////////////////
@@ -445,96 +442,36 @@ await Promise.all([
     // 💤 LOAD HEAVY SYSTEMS LATER
     //////////////////////////////////////////////////
 
-    requestIdleCallback(
-      async ()=>{
+    requestIdleCallback(async () => {
 
-        try{
+    if (window.DEBUG_MODE) {
+        await loadScript("main_js/debug/fpsMonitor.js");
+    }
 
-          //////////////////////////////////////////////////
-          // 🚀 LOW-END OPTIMIZATION
-          //////////////////////////////////////////////////
+    if (window.IS_LOW_END) {
+        console.log("📱 LOW-END MODE ENABLED");
+    }
 
-          if(window.IS_LOW_END){
+    await loadScript("main_js/bundles/feed.bundle.js");
+    await loadScript("main_js/bundles/adaptive.bundle.js");
 
-            console.log(
-              "📱 LOW-END MODE ENABLED"
-            );
+    const slowNetwork =
+        window.NETWORK_TYPE === "slow-2g" ||
+        window.NETWORK_TYPE === "2g";
 
-          }
+    if (navigator.onLine && !slowNetwork) {
+        await loadScript("main_js/realtime.js");
+        await loadScript("main_js/pageloader/realtime.js");
 
-          //////////////////////////////////////////////////
-          // 🚀 LOAD FEED SYSTEM
-          //////////////////////////////////////////////////
+        console.log("🚀 REALTIME ENABLED");
+    } else {
+        console.log("📴 Realtime Skipped");
+    }
 
-          await loadScript(
-            "main_js/bundles/feed.bundle.js"
-          );
+    console.log("🚀 IDLE SYSTEMS READY");
 
-          //////////////////////////////////////////////////
-          // 🚀 LOAD ADAPTIVE
-          //////////////////////////////////////////////////
-
-          await loadScript(
-            "main_js/bundles/adaptive.bundle.js"
-          );
-
-          //////////////////////////////////////////////////
-          // 🌐 NETWORK CHECK
-          //////////////////////////////////////////////////
-
-          const slowNetwork =
-
-            window.NETWORK_TYPE ===
-            "slow-2g" ||
-
-            window.NETWORK_TYPE ===
-            "2g";
-
-          //////////////////////////////////////////////////
-          // 🚀 REALTIME ONLY ON GOOD NETWORK
-          //////////////////////////////////////////////////
-
-          if(
-            navigator.onLine &&
-            !slowNetwork
-          ){
-
-            await loadScript(
-              "main_js/realtime.js"
-            );
-
-            await loadScript(
-              "main_js/pageloader/realtime.js"
-            );
-
-            console.log(
-              "🚀 REALTIME ENABLED"
-            );
-
-          }else{
-
-            console.log(
-              "📴 Realtime Skipped"
-            );
-
-          }
-
-          console.log(
-            "🚀 IDLE SYSTEMS READY"
-          );
-
-        }catch(e){
-
-          console.error(
-            "❌ IDLE LOAD FAIL:",
-            e
-          );
-
-        }
-
-      }
-    );
-
+});
+         
   }catch(e){
 
     console.error(

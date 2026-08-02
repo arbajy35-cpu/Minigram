@@ -21,9 +21,7 @@ window.__PLUGIN_LOADING || new Set();
 //////////////////////////////////////////////////
 
 window.IS_LOW_END =
-
   window.IS_LOW_END ||
-
   (
     navigator.deviceMemory &&
     navigator.deviceMemory <= 4
@@ -34,10 +32,8 @@ window.IS_LOW_END =
 //////////////////////////////////////////////////
 
 window.NETWORK_TYPE =
-
   navigator.connection
   ?.effectiveType ||
-
   "unknown";
 
 //////////////////////////////////////////////////
@@ -46,89 +42,52 @@ window.NETWORK_TYPE =
 
 async function safeLoad(src, force = false){
 
-  //////////////////////////////////////////////////
-  // ♻️ ALREADY LOADED
-  //////////////////////////////////////////////////
-
   if(
     window.__PLUGIN_CACHE.has(src)
     &&
     !force
   ){
-
     console.log(
       "♻️ Plugin Cached:",
       src
     );
-
     return true;
-
   }
-
-  //////////////////////////////////////////////////
-  // ⏳ ALREADY LOADING
-  //////////////////////////////////////////////////
 
   if(
     window.__PLUGIN_LOADING.has(src)
   ){
-
     console.log(
       "⏳ Already Loading:",
       src
     );
-
     return true;
-
   }
-
-  //////////////////////////////////////////////////
-  // 🚀 START LOAD
-  //////////////////////////////////////////////////
 
   window.__PLUGIN_LOADING.add(src);
 
   try{
-
     await loadScript(
       src,
       force
     );
-
-    //////////////////////////////////////////////////
-    // 💾 SAVE CACHE
-    //////////////////////////////////////////////////
-
     window.__PLUGIN_CACHE
       .set(src, true);
-
     console.log(
       "✅ Plugin Loaded:",
       src
     );
-
     return true;
-
   }catch(e){
-
     console.error(
       "❌ Plugin Failed:",
       src
     );
-
     return false;
-
   }finally{
-
-    //////////////////////////////////////////////////
-    // 🧹 CLEANUP
-    //////////////////////////////////////////////////
-
     window.__PLUGIN_LOADING
       .delete(src);
-
   }
-
 }
 
 //////////////////////////////////////////////////
@@ -139,23 +98,12 @@ async function loadPlugins(config){
 
   try{
 
-    //////////////////////////////////////////////////
-    // 🛑 INVALID CONFIG
-    //////////////////////////////////////////////////
-
     if(!config){
-
       console.warn(
         "⚠️ No config"
       );
-
       return;
-
     }
-
-    //////////////////////////////////////////////////
-    // 🚀 PAGE NAME
-    //////////////////////////////////////////////////
 
     const page =
       config.name ||
@@ -166,73 +114,35 @@ async function loadPlugins(config){
       page
     );
 
-    //////////////////////////////////////////////////
-    // 🛑 NO POST SYSTEM
-    //////////////////////////////////////////////////
-
     if(
       !config.post?.enabled
     ){
-
       console.log(
         "⚠️ Post Plugins Disabled"
       );
-
       return;
-
     }
 
-    //////////////////////////////////////////////////
-    // 📱 LOW-END MODE
-    //////////////////////////////////////////////////
-
     if(window.IS_LOW_END){
-
       console.log(
         "📱 LOW-END OPTIMIZATION ENABLED"
       );
-
     }
 
-    //////////////////////////////////////////////////
-    // 🌐 SLOW NETWORK
-    //////////////////////////////////////////////////
-
     const slowNetwork =
-
       window.NETWORK_TYPE ===
       "slow-2g" ||
-
       window.NETWORK_TYPE ===
       "2g";
-
-    //////////////////////////////////////////////////
-    // 🚀 LOAD CORE POST SYSTEM
-    //////////////////////////////////////////////////
 
     console.log(
       "🚀 Loading Post Core"
     );
 
-    //////////////////////////////////////////////////
-    // ⚡ PARALLEL LOAD
-    //////////////////////////////////////////////////
-
-    await Promise.all([
-
-      safeLoad(
-        "page_config/plugins/post/post_optimizer.js"
-      ),
-
-      safeLoad(
-        "page_config/plugins/post/post.js"
-      )
-
+    await window.loadJS([
+      "page_config/plugins/post/post_optimizer.js",
+      "page_config/plugins/post/post.js"
     ]);
-
-    //////////////////////////////////////////////////
-    // 📡 REALTIME ONLY WHEN NEEDED
-    //////////////////////////////////////////////////
 
     if(
       config.post?.realtime
@@ -248,62 +158,33 @@ async function loadPlugins(config){
         "📡 Loading Realtime"
       );
 
-      //////////////////////////////////////////////////
-      // 💤 IDLE LOAD
-      //////////////////////////////////////////////////
+      requestIdleCallback(
+        async ()=>{
+          await window.loadJS([
+            "page_config/plugins/post/realtime_post.js"
+          ]);
+        }
+      ); // <-- YE TERA FIX HAI, YEHI MISSING THA
 
       requestIdleCallback(
         async ()=>{
-
-          await safeLoad(
-
-            "page_config/plugins/post/realtime_post.js"
-
-          );
-
+          try{
+            if(
+              page === "home"
+            ){
+              console.log(
+                "🚀 Background Preload"
+              );
+            }
+          }catch(e){
+            console.error(
+              "❌ Preload Error:",
+              e
+            );
+          }
         }
       );
-
     }
-
-    //////////////////////////////////////////////////
-    // 🚀 PRELOAD NEXT SYSTEMS
-    //////////////////////////////////////////////////
-
-    requestIdleCallback(
-      async ()=>{
-
-        try{
-
-          //////////////////////////////////////////////////
-          // 📦 PRELOAD FUTURE PLUGINS
-          //////////////////////////////////////////////////
-
-          if(
-            page === "home"
-          ){
-
-            console.log(
-              "🚀 Background Preload"
-            );
-
-          }
-
-        }catch(e){
-
-          console.error(
-            "❌ Preload Error:",
-            e
-          );
-
-        }
-
-      }
-    );
-
-    //////////////////////////////////////////////////
-    // ✅ READY
-    //////////////////////////////////////////////////
 
     console.log(
       "✅ Plugins Ready:",
@@ -311,18 +192,11 @@ async function loadPlugins(config){
     );
 
   }catch(err){
-
-    //////////////////////////////////////////////////
-    // ❌ ERROR
-    //////////////////////////////////////////////////
-
     console.error(
       "❌ Plugin Error:",
       err.message
     );
-
   }
-
 }
 
 //////////////////////////////////////////////////

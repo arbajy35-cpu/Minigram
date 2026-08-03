@@ -120,8 +120,19 @@ window.cleanupCache = () => {
 //////////////////////////////////////////////////
 //  MAIN PAGE LOADER
 //////////////////////////////////////////////////
+
 window.loadPage = async function(page, force = false) {
-  if (window.LOADING &&!force) return;
+
+  console.log(
+    "🐞 LOAD PAGE:",
+    page,
+    "| FROM:",
+    window.CURRENT_PAGE || "FIRST LOAD",
+    "| FORCE:",
+    force
+  );
+
+  if (window.LOADING && !force) return;
 
   // FIX 2: Purana load turant abort
   window.CURRENT_LOAD_ABORT?.abort();

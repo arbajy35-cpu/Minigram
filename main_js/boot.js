@@ -314,15 +314,50 @@ await loadScript(
 );
 
  
-    //////////////////////////////////////////////////
-// 🔐 AUTH CHECK
+//////////////////////////////////////////////////
+// 🔐 AUTH CHECK — STABLE VERSION
 //////////////////////////////////////////////////
 
 try {
 
+  console.log("🔐 Checking authentication...");
+
+  //////////////////////////////////////////////////
+  // 🚫 PREVENT DUPLICATE REDIRECT
+  //////////////////////////////////////////////////
+
+  let redirecting = false;
+
+  function redirectTo(path) {
+
+    if (redirecting) return;
+
+    redirecting = true;
+
+    console.log(
+      "↪️ Redirecting:",
+      path
+    );
+
+    document
+      .getElementById("loader")
+      ?.remove();
+
+    window.location.replace(path);
+
+  }
+
+  //////////////////////////////////////////////////
+  // 🔌 GET SUPABASE CLIENT
+  //////////////////////////////////////////////////
+
   const client =
     window.supabaseClient ||
     window.db;
+
+  //////////////////////////////////////////////////
+  // ❌ CLIENT NOT FOUND
+  //////////////////////////////////////////////////
 
   if (!client) {
 
@@ -330,20 +365,73 @@ try {
       "❌ SUPABASE CLIENT NOT FOUND"
     );
 
-    document
-      .getElementById("loader")
-      ?.remove();
-
-    window.location.href =
-      "./sighup/signup.html";
+    redirectTo(
+      "signup/signup.html"
+    );
 
     return;
 
   }
 
+  //////////////////////////////////////////////////
+  // 🔍 CHECK AUTH API
+  //////////////////////////////////////////////////
+
+  if (
+    !client.auth ||
+    typeof client.auth.getSession !== "function"
+  ) {
+
+    console.error(
+      "❌ SUPABASE AUTH API NOT AVAILABLE"
+    );
+
+    redirectTo(
+      "signup/signup.html"
+    );
+
+    return;
+
+  }
+
+  //////////////////////////////////////////////////
+  // 🔐 GET CURRENT SESSION
+  //////////////////////////////////////////////////
+
   const {
-    data: { session }
+    data,
+    error
   } = await client.auth.getSession();
+
+  //////////////////////////////////////////////////
+  // ❌ SESSION API ERROR
+  //////////////////////////////////////////////////
+
+  if (error) {
+
+    console.error(
+      "❌ AUTH SESSION ERROR:",
+      error
+    );
+
+    redirectTo(
+      "signup/signup.html"
+    );
+
+    return;
+
+  }
+
+  //////////////////////////////////////////////////
+  // 📦 EXTRACT SESSION
+  //////////////////////////////////////////////////
+
+  const session =
+    data?.session || null;
+
+  //////////////////////////////////////////////////
+  // 🔒 NOT LOGGED IN
+  //////////////////////////////////////////////////
 
   if (!session) {
 
@@ -351,30 +439,55 @@ try {
       "🔒 USER NOT LOGGED IN"
     );
 
-    document
-      .getElementById("loader")
-      ?.remove();
-
-    setTimeout(() => {
-
-      window.location.href =
-        "./sighup/signup.html";
-
-    }, 300);
+    redirectTo(
+      "login/login.html"
+    );
 
     return;
 
   }
 
+  //////////////////////////////////////////////////
+  // 👤 USER FOUND
+  //////////////////////////////////////////////////
+
+  const user =
+    session.user;
+
   console.log(
     "✅ LOGGED IN:",
-    session.user?.email
+    user?.email || "USER"
+  );
+
+  //////////////////////////////////////////////////
+  // 🆔 OPTIONAL USER ID
+  //////////////////////////////////////////////////
+
+  if (user?.id) {
+
+    console.log(
+      "🆔 USER ID:",
+      user.id
+    );
+
+  }
+
+  //////////////////////////////////////////////////
+  // 🎉 AUTH SUCCESS
+  //////////////////////////////////////////////////
+
+  console.log(
+    "🔓 AUTH CHECK PASSED"
   );
 
 } catch (e) {
 
+  //////////////////////////////////////////////////
+  // 💥 UNEXPECTED AUTH ERROR
+  //////////////////////////////////////////////////
+
   console.error(
-    "❌ SESSION CHECK FAILED:",
+    "🔥 AUTH CHECK FAILED:",
     e
   );
 
@@ -382,8 +495,9 @@ try {
     .getElementById("loader")
     ?.remove();
 
-  window.location.href =
-    "./sighup/signup.html";
+  window.location.replace(
+    "sighup/signup.html"
+  );
 
   return;
 
@@ -420,6 +534,11 @@ await Promise.all([
 
   await loadScript("main_js/pageLoader.js");
   
+  // 🐞 RENDER DEBUGGER — MUST LOAD AFTER PAGELOADER
+await loadScript("main_js/debugger.js");
+
+console.log("🐞 RENDER DEBUGGER CONNECTED");
+
     //////////////////////////////////////////////////
     // 🚀 OPTIONAL SYSTEMS
     //////////////////////////////////////////////////

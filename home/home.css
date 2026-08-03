@@ -37,41 +37,53 @@
 /* ===== HTML / BODY ===== */
 html,
 body{
-
   margin: 0;
   padding: 0;
-
   width: 100%;
   min-height: 100%;
 
-  overflow-y: auto;
+  overflow: hidden;
   overflow-x: hidden;
 
   background: #000;
 
   -webkit-overflow-scrolling: touch;
-
   text-rendering: optimizeSpeed;
-
 }
 
-/* ===== ROOT ===== */
-#homeRoot{
+/* ===== HOME ROOT — SMOOTH + CPU FRIENDLY ===== */
+#homeRoot {
+  width: 100%;
 
-   width: 100%;
+  /* Appbar ke neeche exactly viewport */
+  height: calc(100dvh - 59px);
+  min-height: 0;
+  max-height: calc(100dvh - 59px);
 
-   min-height: 100vh;
-
+  display: flex;
   flex-direction: column;
-  
-  overflow-x: hidden;
 
-  padding-bottom:
-  calc(
-    var(--bottom-nav-height)
-    + 10px
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  padding-bottom: calc(
+    var(--bottom-nav-height) + 10px
   );
 
+  box-sizing: border-box;
+
+  /* Native smooth scrolling */
+  -webkit-overflow-scrolling: touch;
+
+  /* Prevent scroll chaining */
+  overscroll-behavior-y: contain;
+
+  /* Avoid scroll anchoring jumps */
+  overflow-anchor: auto;
+
+  /* Don't force GPU compositing */
+  transform: none;
+  will-change: auto;
 }
 
 /* ===== FEED ===== */
@@ -92,44 +104,21 @@ body{
 
 }
 
-/* ===== POST ===== */
-.post{
-
+/* ===== POST — GPU/CPU FRIENDLY ===== */
+.post {
   width: 100%;
-
   display: flex;
-
   flex-direction: column;
 
-  margin-bottom:
-  var(--space-sm);
+  margin-bottom: var(--space-sm);
 
-  border-bottom:
-  1px solid
-  rgba(255,255,255,.04);
+  border-bottom: 1px solid rgba(255,255,255,.04);
 
-  /* ðŸš€ GPU PERFORMANCE */
-  will-change: transform;
+  /* No forced GPU layer */
+  overflow: visible;
 
-  transform: translateZ(0);
-
-  backface-visibility: hidden;
-
-  /* ðŸš€ PERFORMANCE */
-  content-visibility: auto;
-
-  contain: layout paint;
-
-  contain-intrinsic-size: 700px;
-
-  overflow-anchor: none;
-
-  /* ðŸš€ LIGHT ANIMATION */
-  animation:
-  fadeIn
-  calc(var(--anim-speed) * 1s)
-  ease-out;
-
+  /* CPU-friendly */
+  animation: none;
 }
 
 /* ===== NO ANIMATION ===== */
@@ -202,42 +191,32 @@ body{
 
 }
 
-/* ===== IMAGE CONTAINER ===== */
-.postImageContainer{
+/* =========================================
+   POST IMAGE — LIGHTWEIGHT
+========================================= */
 
+.postImageContainer {
   width: 100%;
-
   aspect-ratio: 1 / 1;
 
   background: #0a0a0a;
 
-  border-top:
-  1px solid
-  rgba(255,255,255,.03);
+  border-top: 1px solid rgba(255,255,255,.03);
+  border-bottom: 1px solid rgba(255,255,255,.03);
 
-  border-bottom:
-  1px solid
-  rgba(255,255,255,.03);
-
-  contain: paint;
-
+  /* No contain / forced GPU layer */
 }
 
-/* ===== IMAGE ===== */
-.postImage{
-
+/* ===== IMAGE — LIGHTWEIGHT ===== */
+.postImage {
   width: 100%;
-
   height: 100%;
 
-  display: flex;
+  display: block;
 
   object-fit: cover;
 
-  contain: paint;
-
   image-rendering: auto;
-
 }
 
 /* ===== ACTIONS ===== */
@@ -626,7 +605,8 @@ body{
 .feed-container {
   flex: 1;
   width: 100%;
-  overflow-y: auto;
+  overflow: visible;
+  min-height: 0;
 }
 
 .posts-container {

@@ -1,307 +1,514 @@
 //////////////////////////////////////////////////
-//  FPS ENGINE + ADAPTIVE CONTROLLER (FINAL)
+// ⚡ MINIGRAM FPS ENGINE
+// Lightweight + Stable Adaptive Controller
 //////////////////////////////////////////////////
 
-console.log(" fps.js loaded");
+console.log("⚡ fps.js loaded");
 
 //////////////////////////////////////////////////
-//  GLOBAL PERFORMANCE STATE
+// GLOBAL PERFORMANCE STATE
 //////////////////////////////////////////////////
 
 window.performanceMode =
-window.performanceMode || "high";
+  window.performanceMode || "high";
 
 window.__LAST_MODE =
-window.__LAST_MODE || "high";
+  window.__LAST_MODE || window.performanceMode;
 
 window.__FPS =
-window.__FPS || 60;
+  window.__FPS || 60;
 
 window.__FPS_DROP_COUNT = 0;
 window.__FPS_RISE_COUNT = 0;
 
 //////////////////////////////////////////////////
-//  FPS BOX
+// CONFIG
 //////////////////////////////////////////////////
 
-(function(){
+const FPS_CONFIG = {
 
-  const box =
-    document.createElement("div");
+  // Measure only once every 2 seconds
+  sampleInterval: 2000,
 
-  box.id = "fpsBox";
+  // Actual frame sampling window
+  sampleDuration: 700,
 
-  //////////////////////////////////////////////////
-  //  STYLE
-  //////////////////////////////////////////////////
+  // Prevent adaptive re-application spam
+  adaptiveCooldown: 4000,
 
-  box.style.position = "fixed";
-  box.style.top = "50%";
-  box.style.right = "6px";
+  // Require stable readings
+  lowConfirm: 2,
+  highConfirm: 3
 
-  box.style.transform =
-    "translateY(-50%)";
+};
 
-  box.style.padding = "4px 7px";
+//////////////////////////////////////////////////
+// FPS BOX
+//////////////////////////////////////////////////
 
-  box.style.fontSize = "10px";
-  box.style.fontWeight = "600";
+(function () {
 
-  box.style.color = "#0f0";
-
-  box.style.background =
-    "rgba(0,0,0,0.45)";
-
-  box.style.borderRadius = "7px";
-
-  box.style.backdropFilter =
-    "blur(4px)";
-
-  box.style.zIndex = "999999";
-
-  box.style.pointerEvents = "none";
-
-  box.style.transition =
-    "all .25s ease";
-
-  box.innerText =
-    "FPS: 0 | HIGH";
-
-  document.body.appendChild(box);
+  let box =
+    document.querySelector("#fpsBox");
 
   //////////////////////////////////////////////////
-  //  ENGINE
+  // CREATE ONLY IF NEEDED
   //////////////////////////////////////////////////
 
-  let frames = 0;
+  if (!box) {
 
-  let last =
-    performance.now();
+    box =
+      document.createElement("div");
+
+    box.id = "fpsBox";
+
+    box.style.position = "fixed";
+    box.style.top = "50%";
+    box.style.right = "6px";
+
+    box.style.transform =
+      "translateY(-50%)";
+
+    box.style.padding =
+      "4px 7px";
+
+    box.style.fontSize =
+      "10px";
+
+    box.style.fontWeight =
+      "600";
+
+    box.style.color =
+      "#0f0";
+
+    box.style.background =
+      "rgba(0,0,0,.45)";
+
+    box.style.borderRadius =
+      "7px";
+
+    // No backdrop-filter
+    // No transition: all
+
+    box.style.zIndex =
+      "999999";
+
+    box.style.pointerEvents =
+      "none";
+
+    box.textContent =
+      "FPS: -- | HIGH";
+
+    document.body.appendChild(box);
+
+  }
 
   //////////////////////////////////////////////////
-  //  MODE SWITCH SYSTEM
+  // STATE
   //////////////////////////////////////////////////
 
-  function updateMode(fps){
+  let measuring = false;
+
+  let frameCount = 0;
+
+  let sampleStart = 0;
+
+  let lastMeasure = 0;
+
+  let rafId = 0;
+
+  let lastAdaptiveApply = 0;
+
+  //////////////////////////////////////////////////
+  // MODE DETECTOR
+  //////////////////////////////////////////////////
+
+  function updateMode(fps) {
+
+    const current =
+      window.performanceMode;
 
     //////////////////////////////////////////////////
-    //  LOW DETECT
+    // LOW
     //////////////////////////////////////////////////
 
-    if(fps < 25){
+    if (fps < 25) {
 
       window.__FPS_DROP_COUNT++;
 
       window.__FPS_RISE_COUNT = 0;
 
-      //////////////////////////////////////////////////
-      //  STABLE LOW
-      //////////////////////////////////////////////////
+      if (
+        window.__FPS_DROP_COUNT >=
+        FPS_CONFIG.lowConfirm
+      ) {
 
-      if(
-        window.__FPS_DROP_COUNT >= 2 &&
-        window.performanceMode !== "low"
-      ){
+        if (current !== "low") {
 
-        window.performanceMode =
-          "low";
+          window.performanceMode =
+            "low";
 
-      }
-
-    }
-
-    //////////////////////////////////////////////////
-    //  MID DETECT
-    //////////////////////////////////////////////////
-
-    else if(fps < 45){
-
-      window.__FPS_DROP_COUNT = 0;
-      window.__FPS_RISE_COUNT = 0;
-
-      if(
-        window.performanceMode !== "mid"
-      ){
-
-        window.performanceMode =
-          "mid";
-
-      }
-
-    }
-
-    //////////////////////////////////////////////////
-    //  HIGH DETECT
-    //////////////////////////////////////////////////
-
-    else{
-
-      window.__FPS_RISE_COUNT++;
-
-      window.__FPS_DROP_COUNT = 0;
-
-      //////////////////////////////////////////////////
-      //  STABLE HIGH
-      //////////////////////////////////////////////////
-
-      if(
-        window.__FPS_RISE_COUNT >= 3 &&
-        window.performanceMode !== "high"
-      ){
-
-        window.performanceMode =
-          "high";
-
-      }
-
-    }
-
-  }
-
-  //////////////////////////////////////////////////
-  //  UI UPDATE
-  //////////////////////////////////////////////////
-
-  function updateBox(fps){
-
-    const mode =
-      window.performanceMode;
-
-    //////////////////////////////////////////////////
-    //  COLORS
-    //////////////////////////////////////////////////
-
-    if(mode === "high"){
-
-      box.style.color = "#00ff99";
-
-    }
-
-    else if(mode === "mid"){
-
-      box.style.color = "#ffd500";
-
-    }
-
-    else{
-
-      box.style.color = "#ff4444";
-
-    }
-
-    //////////////////////////////////////////////////
-    //  TEXT
-    //////////////////////////////////////////////////
-
-    box.innerText =
-      `FPS: ${fps} | ${mode.toUpperCase()}`;
-
-  }
-
-  //////////////////////////////////////////////////
-  //  MAIN LOOP
-  //////////////////////////////////////////////////
-
-  function loop(now){
-
-    frames++;
-
-    //////////////////////////////////////////////////
-    //  EVERY 1 SECOND
-    //////////////////////////////////////////////////
-
-    if(now - last >= 1000){
-
-      const fps =
-        Math.round(
-          (frames * 1000) /
-          (now - last)
-        );
-
-      //////////////////////////////////////////////////
-      //  SAVE FPS
-      //////////////////////////////////////////////////
-
-      window.__FPS = fps;
-
-      //////////////////////////////////////////////////
-      //  UPDATE MODE
-      //////////////////////////////////////////////////
-
-      updateMode(fps);
-
-      //////////////////////////////////////////////////
-      //  UPDATE UI
-      //////////////////////////////////////////////////
-
-      updateBox(fps);
-
-      //////////////////////////////////////////////////
-      //  MODE CHANGED?
-      //////////////////////////////////////////////////
-
-      if(
-        window.__LAST_MODE !==
-        window.performanceMode
-      ){
-
-        console.log(
-          " MODE:",
-          window.__LAST_MODE,
-          "",
-          window.performanceMode
-        );
-
-        //////////////////////////////////////////////////
-        //  SAVE LAST
-        //////////////////////////////////////////////////
-
-        window.__LAST_MODE =
-          window.performanceMode;
-
-        //////////////////////////////////////////////////
-        //  APPLY ADAPTIVE
-        //////////////////////////////////////////////////
-
-        if(window.CURRENT_PAGE){
-
-          window.applyAdaptive?.(
-            window.CURRENT_PAGE
-          );
+          return true;
 
         }
 
       }
 
-      //////////////////////////////////////////////////
-      //  RESET
-      //////////////////////////////////////////////////
+      return false;
+    }
 
-      frames = 0;
+    //////////////////////////////////////////////////
+    // MID
+    //////////////////////////////////////////////////
 
-      last = now;
+    if (fps < 45) {
+
+      window.__FPS_DROP_COUNT = 0;
+      window.__FPS_RISE_COUNT = 0;
+
+      if (current === "low") {
+
+        // Don't immediately jump upward
+        return false;
+
+      }
+
+      if (current !== "mid") {
+
+        window.performanceMode =
+          "mid";
+
+        return true;
+
+      }
+
+      return false;
+    }
+
+    //////////////////////////////////////////////////
+    // HIGH
+    //////////////////////////////////////////////////
+
+    window.__FPS_RISE_COUNT++;
+
+    window.__FPS_DROP_COUNT = 0;
+
+    if (
+      window.__FPS_RISE_COUNT >=
+      FPS_CONFIG.highConfirm
+    ) {
+
+      if (current !== "high") {
+
+        window.performanceMode =
+          "high";
+
+        return true;
+
+      }
 
     }
 
-    requestAnimationFrame(loop);
+    return false;
 
   }
 
-  requestAnimationFrame(loop);
+  //////////////////////////////////////////////////
+  // UI
+  //////////////////////////////////////////////////
+
+  function updateBox(fps) {
+
+    const mode =
+      window.performanceMode;
+
+    let color;
+
+    if (mode === "high") {
+
+      color = "#00ff99";
+
+    } else if (mode === "mid") {
+
+      color = "#ffd500";
+
+    } else {
+
+      color = "#ff4444";
+
+    }
+
+    box.style.color =
+      color;
+
+    box.textContent =
+      `FPS: ${fps} | ${mode.toUpperCase()}`;
+
+  }
+
+  //////////////////////////////////////////////////
+  // APPLY ADAPTIVE SAFELY
+  //////////////////////////////////////////////////
+
+  function applyModeIfNeeded() {
+
+    const mode =
+      window.performanceMode;
+
+    if (
+      mode === window.__LAST_MODE
+    ) {
+
+      return;
+
+    }
+
+    const now =
+      performance.now();
+
+    //////////////////////////////////////////////////
+    // COOLDOWN
+    //////////////////////////////////////////////////
+
+    if (
+      now - lastAdaptiveApply <
+      FPS_CONFIG.adaptiveCooldown
+    ) {
+
+      return;
+
+    }
+
+    //////////////////////////////////////////////////
+    // SAVE
+    //////////////////////////////////////////////////
+
+    const previous =
+      window.__LAST_MODE;
+
+    window.__LAST_MODE =
+      mode;
+
+    lastAdaptiveApply =
+      now;
+
+    console.log(
+      "⚡ MODE:",
+      previous,
+      "→",
+      mode
+    );
+
+    //////////////////////////////////////////////////
+    // APPLY
+    //////////////////////////////////////////////////
+
+    if (
+      window.CURRENT_PAGE &&
+      typeof window.applyAdaptive ===
+      "function"
+    ) {
+
+      window.applyAdaptive(
+        window.CURRENT_PAGE
+      );
+
+    }
+
+  }
+
+  //////////////////////////////////////////////////
+  // MEASUREMENT FRAME
+  //////////////////////////////////////////////////
+
+  function measureFrame(now) {
+
+    if (!measuring) {
+
+      return;
+
+    }
+
+    frameCount++;
+
+    //////////////////////////////////////////////////
+    // FINISH SAMPLE
+    //////////////////////////////////////////////////
+
+    if (
+      now - sampleStart >=
+      FPS_CONFIG.sampleDuration
+    ) {
+
+      const elapsed =
+        now - sampleStart;
+
+      const fps =
+        Math.round(
+          (frameCount * 1000) /
+          elapsed
+        );
+
+      window.__FPS =
+        Math.max(
+          0,
+          Math.min(120, fps)
+        );
+
+      const changed =
+        updateMode(
+          window.__FPS
+        );
+
+      updateBox(
+        window.__FPS
+      );
+
+      if (changed) {
+
+        applyModeIfNeeded();
+
+      }
+
+      measuring = false;
+
+      frameCount = 0;
+
+      rafId = 0;
+
+      return;
+
+    }
+
+    //////////////////////////////////////////////////
+    // NEXT FRAME ONLY DURING SAMPLE
+    //////////////////////////////////////////////////
+
+    rafId =
+      requestAnimationFrame(
+        measureFrame
+      );
+
+  }
+
+  //////////////////////////////////////////////////
+  // START SAMPLE
+  //////////////////////////////////////////////////
+
+  function startMeasurement(now) {
+
+    if (measuring) {
+
+      return;
+
+    }
+
+    measuring = true;
+
+    frameCount = 0;
+
+    sampleStart = now;
+
+    rafId =
+      requestAnimationFrame(
+        measureFrame
+      );
+
+  }
+
+  //////////////////////////////////////////////////
+  // SCHEDULER
+  //////////////////////////////////////////////////
+
+  function scheduler(now) {
+
+    //////////////////////////////////////////////////
+    // Only start a sample after interval
+    //////////////////////////////////////////////////
+
+    if (
+      !measuring &&
+      now - lastMeasure >=
+      FPS_CONFIG.sampleInterval
+    ) {
+
+      lastMeasure =
+        now;
+
+      startMeasurement(now);
+
+    }
+
+    //////////////////////////////////////////////////
+    // Scheduler itself is NOT continuous RAF.
+    // Use a low-frequency timer.
+    //////////////////////////////////////////////////
+
+  }
+
+  //////////////////////////////////////////////////
+  // LOW-FREQUENCY TIMER
+  //////////////////////////////////////////////////
+
+  const timer =
+    setInterval(() => {
+
+      scheduler(
+        performance.now()
+      );
+
+    }, 2500);
+
+  //////////////////////////////////////////////////
+  // INITIAL SAMPLE
+  //////////////////////////////////////////////////
+
+  setTimeout(() => {
+
+    lastMeasure =
+      performance.now();
+
+    startMeasurement(
+      performance.now()
+    );
+
+  }, 500);
+
+  //////////////////////////////////////////////////
+  // CLEANUP
+  //////////////////////////////////////////////////
+
+  window.__FPS_STOP =
+    function () {
+
+      clearInterval(timer);
+
+      if (rafId) {
+
+        cancelAnimationFrame(
+          rafId
+        );
+
+        rafId = 0;
+
+      }
+
+      measuring = false;
+
+    };
 
 })();
 
 //////////////////////////////////////////////////
-//  ERROR LOGGER
+// ERROR LOGGER
 //////////////////////////////////////////////////
 
-window.addEventListener &&
-window.addEventListener(
+window.addEventListener?.(
   "error",
   e => {
 
     console.log(
-      " FPS ERROR:",
+      "💀 FPS ERROR:",
       e.filename,
       e.message
     );

@@ -1,22 +1,23 @@
-console.log("🧠 cpu.js loaded (smooth)");
+//////////////////////////////////////////////////
+// 🧠 LIGHTWEIGHT PERFORMANCE MONITOR
+// Main-thread load estimate — NOT real hardware CPU %
+//////////////////////////////////////////////////
 
-(function(){
+console.log("🧠 cpu.js loaded (lightweight)");
 
-  // ================================
-  // 🎯 UI
-  // ================================
+(function () {
+
   const box = document.createElement("div");
 
   box.style.position = "fixed";
   box.style.top = "55%";
   box.style.right = "6px";
-  box.style.transform = "translateY(-50%)";
 
   box.style.padding = "4px 6px";
   box.style.fontSize = "10px";
   box.style.fontWeight = "600";
 
-  box.style.background = "rgba(0,0,0,0.5)";
+  box.style.background = "rgba(0,0,0,.5)";
   box.style.borderRadius = "6px";
 
   box.style.zIndex = "999999";
@@ -24,48 +25,157 @@ console.log("🧠 cpu.js loaded (smooth)");
 
   document.body.appendChild(box);
 
-  // ================================
-  // 🧠 CPU ENGINE (SMOOTH)
-  // ================================
-  let last = performance.now();
-  let smoothLoad = 0;
 
-  function loop(now){
+  //////////////////////////////////////////////////
+  // STATE
+  //////////////////////////////////////////////////
 
-    const delta = now - last;
+  let load = 0;
+  let longTaskTime = 0;
 
-    // 🎯 base load calc
-    let rawLoad = (delta - 16) * 4;
+  let observer = null;
 
-    rawLoad = Math.max(0, Math.min(100, rawLoad));
 
-    // ================================
-    // 🔥 SMOOTHING (EMA)
-    // ================================
-    smoothLoad = smoothLoad * 0.85 + rawLoad * 0.15;
+  //////////////////////////////////////////////////
+  // LONG TASK MONITOR
+  //////////////////////////////////////////////////
 
-    last = now;
+  if ("PerformanceObserver" in window) {
 
-    requestAnimationFrame(loop);
+    try {
+
+      observer = new PerformanceObserver(list => {
+
+        for (const entry of list.getEntries()) {
+
+          longTaskTime += entry.duration;
+
+        }
+
+      });
+
+      observer.observe({
+        type: "longtask",
+        buffered: false
+      });
+
+    } catch (e) {
+
+      // Long Task API unavailable
+      observer = null;
+
+    }
+
   }
 
-  requestAnimationFrame(loop);
 
-  // ================================
-  // 🖥️ UI UPDATE (SLOW)
-  // ================================
-  setInterval(() => {
+  //////////////////////////////////////////////////
+  // MAIN THREAD SAMPLE
+  //////////////////////////////////////////////////
 
-    const load = Math.round(smoothLoad);
+  function sample() {
 
-    // 🎨 color
-    if (load < 30) box.style.color = "#0f0";
-    else if (load < 60) box.style.color = "#ff0";
-    else box.style.color = "#f00";
+    const start = performance.now();
 
-    box.innerText = `CPU: ${load}%`;
+    setTimeout(() => {
 
-  }, 250); // 🔥 slower update = stable
+      const delay =
+        performance.now() - start;
+
+      /*
+       * Expected timer delay is roughly a few ms.
+       * Higher delay = busier main thread.
+       */
+
+      const timerLoad =
+        Math.max(
+          0,
+          Math.min(
+            100,
+            (delay - 4) * 5
+          )
+        );
+
+
+      //////////////////////////////////////////////////
+      // LONG TASK LOAD
+      //////////////////////////////////////////////////
+
+      const taskLoad =
+        Math.max(
+          0,
+          Math.min(
+            100,
+            longTaskTime / 5
+          )
+        );
+
+      longTaskTime = 0;
+
+
+      //////////////////////////////////////////////////
+      // COMBINE
+      //////////////////////////////////////////////////
+
+      const target =
+        Math.max(
+          timerLoad,
+          taskLoad
+        );
+
+
+      //////////////////////////////////////////////////
+      // SMOOTH
+      //////////////////////////////////////////////////
+
+      load =
+        load * 0.75 +
+        target * 0.25;
+
+
+      //////////////////////////////////////////////////
+      // UI
+      //////////////////////////////////////////////////
+
+      const value =
+        Math.round(load);
+
+
+      if (value < 30) {
+
+        box.style.color = "#0f0";
+
+      } else if (value < 60) {
+
+        box.style.color = "#ff0";
+
+      } else {
+
+        box.style.color = "#f00";
+
+      }
+
+
+      box.textContent =
+        `CPU: ${value}%`;
+
+
+      //////////////////////////////////////////////////
+      // NEXT SAMPLE
+      //////////////////////////////////////////////////
+
+      setTimeout(sample, 500);
+
+    }, 0);
+
+  }
+
+
+  //////////////////////////////////////////////////
+  // START
+  //////////////////////////////////////////////////
+
+  sample();
+
 
 })();
-window.addEventListener && window.addEventListener("error", e => console.log("💀 ERROR IN FILE:", e.filename, e.message));
